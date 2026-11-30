@@ -26,6 +26,8 @@ parameters:
     mspirkovYii2:
         enableAllRules: false
         enableValidationRules: true
+        aliases:
+            '@webroot': sample/web
         viewPaths:
             'sample\controllers\web': sample/views
         applicationConfigs:

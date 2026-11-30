@@ -122,6 +122,7 @@ class Oauth2OidcUserIdentityTraitTest extends DatabaseTestCase
 
         $claim = new Oauth2OidcClaim([
             'identifier' => 'test-callable-claim',
+            // @phpstan-ignore mspirkovYii2.baseObjectInstantiationValidation (intentionally invalid determiner)
             'determiner' => new \stdClass(),
         ]);
         $this->expectExceptionMessage('Invalid determiner "stdClass" for claim "test-callable-claim".');

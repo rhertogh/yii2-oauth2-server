@@ -990,7 +990,7 @@ class Oauth2ModuleTest extends DatabaseTestCase
             'clientIdentifier' => 'test-client-type-auth-code-valid',
             'userIdentity' => TestUserModel::findOne(123),
             'requestedScopeIdentifiers' => ['user.id.read', 'user.username.read', 'user.email_address.read'],
-            'grantType' => Oauth2Module::GRANT_TYPE_AUTH_CODE,
+            'grantType' => Oauth2Module::GRANT_TYPE_IDENTIFIER_AUTH_CODE,
             'authorizeUrl' => $authorizeUrl,
             'redirectUri' => 'http://localhost/redirect_uri',
         ]);
