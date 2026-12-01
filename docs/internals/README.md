@@ -6,6 +6,7 @@ The Yii2-Oauth2-Server Development Guide
 
 * [Development Automation](automation.md)
 * [Code Style](code-style.md)
+* [Running tests locally](testing.md)
 * [Pull request quality assurance](pull-request-qa.md)
 * [Reporting an Issue](report-an-issue.md)
 * [Development FAQ](development-faq.md)
