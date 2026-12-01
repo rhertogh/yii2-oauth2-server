@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        php: ['7.4', '8.0', '8.1']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         db: ['SQLite', 'MySQL', 'PostgreSQL']
     steps:
       - name: Checkout
@@ -87,7 +87,7 @@ jobs:
         run: chmod 660 tests/_config/keys/private.key tests/_config/keys/public.key
 
       - name: Codeception tests
-        run: php vendor/bin/codecept run --steps --colors --coverage-xml
+        run: php -d register_argc_argv=On -d output_buffering=10485760 vendor/bin/codecept run --steps --colors --coverage-xml
         env:
           # WARNING!
           # These variables are provided for testing use only. NEVER use them for other purposes!
