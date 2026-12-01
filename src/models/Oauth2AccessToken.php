@@ -67,6 +67,26 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
     }
 
     /**
+     * Explicitly overrides the generated ActiveRecord relation getter so the
+     * OAuth entity getter remains authoritative across supported PHP versions.
+     */
+    public function getClient(): ClientEntityInterface
+    {
+        return $this->clientRelation;
+    }
+
+    /**
+     * Explicitly overrides the generated ActiveRecord relation getter for the
+     * OAuth entity's scope collection across supported PHP versions.
+     *
+     * @return Oauth2ScopeInterface[]
+     */
+    public function getScopes(): array
+    {
+        return $this->scopesRelation;
+    }
+
+    /**
      * @inheritDoc
      */
     public function __set($name, $value)
