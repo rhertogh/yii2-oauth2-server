@@ -403,16 +403,16 @@ class Oauth2ScopeRepositoryTest extends BaseOauth2RepositoryTest
         $scopeRepository = $this->getScopeRepository();
 
         $client = new class implements ClientEntityInterface {
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
             }
-            public function getName()
+            public function getName(): string
             {
             }
-            public function getRedirectUri()
+            public function getRedirectUri(): string|array
             {
             }
-            public function isConfidential()
+            public function isConfidential(): bool
             {
             }
         };

@@ -65,7 +65,7 @@ class Oauth2BaseTokenRepositoryTest extends DatabaseTestCase
                 return null;
             }
 
-            public function getScopes()
+            public function getScopes(): array
             {
                 return [new \stdClass()];
             }

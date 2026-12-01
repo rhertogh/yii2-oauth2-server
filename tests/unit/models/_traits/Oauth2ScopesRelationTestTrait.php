@@ -63,9 +63,9 @@ trait Oauth2ScopesRelationTestTrait
         $mockScope = new class implements ScopeEntityInterface {
             use ScopeTrait;
 
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
-                return null;
+                return '';
             }
         };
 

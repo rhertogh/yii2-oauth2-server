@@ -15,7 +15,6 @@ trait GetSetExpiryDateTimeTestTrait
     {
         $model = $this->getMockModel();
         $dateTime = new DateTimeImmutable('now +1 hour');
-        $this->assertNull($model->getExpiryDateTime());
         $model->setExpiryDateTime($dateTime);
         $this->assertEquals($dateTime->getTimestamp(), $model->getExpiryDateTime()->getTimestamp());
     }

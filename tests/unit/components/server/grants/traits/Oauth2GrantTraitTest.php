@@ -23,19 +23,19 @@ class Oauth2GrantTraitTest extends TestCase
         };
 
         $client = new class implements ClientEntityInterface {
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
                 return '';
             }
-            public function getName()
+            public function getName(): string
             {
                 return '';
             }
-            public function getRedirectUri()
+            public function getRedirectUri(): string|array
             {
                 return '';
             }
-            public function isConfidential()
+            public function isConfidential(): bool
             {
                 return '';
             }

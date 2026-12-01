@@ -275,7 +275,7 @@ class Oauth2BaseModuleTest extends DatabaseTestCase
 
         $mockUser->expects($this->once())
             ->method('getIdentifier')
-            ->willReturn(123);
+            ->willReturn('123');
 
         $mockUser->expects($this->once())
             ->method('getLatestAuthenticatedAt')

@@ -29,7 +29,7 @@ trait Oauth2EntityIdentifierTrait
     public function getIdentifier(): string
     {
         /** @var ActiveRecordInterface&$this $this */
-        return $this->getAttribute('identifier');
+        return $this->getAttribute('identifier') ?? '';
     }
 
     /**

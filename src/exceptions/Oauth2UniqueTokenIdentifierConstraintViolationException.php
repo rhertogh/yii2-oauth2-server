@@ -14,7 +14,7 @@ class Oauth2UniqueTokenIdentifierConstraintViolationException extends UniqueToke
      * @param string|null $errorMessage
      * @return static
      */
-    public static function create($errorMessage = null)
+    public static function create($errorMessage = null): static
     {
         if (empty($errorMessage)) {
             $errorMessage = 'Could not create unique access token identifier';

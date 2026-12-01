@@ -19,7 +19,7 @@ class Oauth2RequestHelper
         // Piggyback on underlying Oauth2 server in order to maintain same client identification methods.
         $grant = new class extends AbstractGrant
         {
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
                 return 'dummy';
             }
@@ -28,7 +28,7 @@ class Oauth2RequestHelper
                 ServerRequestInterface $request,
                 ResponseTypeInterface $responseType,
                 \DateInterval $accessTokenTTL
-            ) {
+            ): ResponseTypeInterface {
                 return new RedirectResponse();
             }
 

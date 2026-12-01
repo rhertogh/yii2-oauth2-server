@@ -58,6 +58,11 @@ class Oauth2AuthCodeGrantTest extends BaseOauth2GrantTest
 
         $authCodeGrant = $this->getMockGrant(Oauth2Module::getInstance());
         $accessToken = new Oauth2AccessToken();
+        $accessToken->setClient(new Oauth2Client([
+            'id' => 1003005,
+            'identifier' => 'test-client',
+            'grant_types' => Oauth2Module::GRANT_TYPE_REFRESH_TOKEN,
+        ]));
         foreach ($scopes as $scope) {
             $accessToken->addScope(new Oauth2Scope(['identifier' => $scope]));
         }

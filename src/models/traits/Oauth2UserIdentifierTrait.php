@@ -33,7 +33,7 @@ trait Oauth2UserIdentifierTrait
     /**
      * @inheritDoc
      */
-    public function setUserIdentifier(string $identifier): void
+    public function setUserIdentifier(?string $identifier): void
     {
         $this->user_id = $identifier;
     }

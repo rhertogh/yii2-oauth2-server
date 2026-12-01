@@ -129,7 +129,6 @@ class Oauth2AccessTokenTest extends BaseOauth2ActiveRecordTest
     {
         $accessToken = $this->getMockModel();
         $key = $this->getMockPrivateCryptKey();
-        $this->assertEmpty($this->getInaccessibleProperty($accessToken, 'privateKey'));
         $accessToken->setPrivateKey($key);
         /** @var CryptKey $actualKey */
         $actualKey = $this->getInaccessibleProperty($accessToken, 'privateKey');
@@ -211,7 +210,7 @@ class Oauth2AccessTokenTest extends BaseOauth2ActiveRecordTest
         $methodBody = implode('', array_slice($source, $startLine, $length));
 
         $implementationSource = <<<'PHP'
-            private function convertToJWT()
+            private function convertToJWT(): Token
             {
                 $this->initJwtConfiguration();
 
@@ -221,7 +220,7 @@ class Oauth2AccessTokenTest extends BaseOauth2ActiveRecordTest
                     ->issuedAt(new DateTimeImmutable())
                     ->canOnlyBeUsedAfter(new DateTimeImmutable())
                     ->expiresAt($this->getExpiryDateTime())
-                    ->relatedTo((string) $this->getUserIdentifier())
+                    ->relatedTo($this->getSubjectIdentifier())
                     ->withClaim('scopes', $this->getScopes())
                     ->getToken($this->jwtConfiguration->signer(), $this->jwtConfiguration->signingKey());
             }

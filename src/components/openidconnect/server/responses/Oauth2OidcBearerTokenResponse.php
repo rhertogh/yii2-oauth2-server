@@ -24,7 +24,7 @@ class Oauth2OidcBearerTokenResponse extends Oauth2BearerTokenResponse implements
      * @return array
      * @throws InvalidConfigException
      */
-    protected function getExtraParams(AccessTokenEntityInterface $accessToken)
+    protected function getExtraParams(AccessTokenEntityInterface $accessToken): array
     {
         $extraParams = parent::getExtraParams($accessToken);
 

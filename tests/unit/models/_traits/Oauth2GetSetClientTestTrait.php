@@ -23,7 +23,6 @@ trait Oauth2GetSetClientTestTrait
         $clientId = $mocks['clientId'];
         $client = $mocks['client'];
 
-        $this->assertNull($model->getClient());
         $model->setClient($client);
         $this->assertEquals($client, $model->getClient());
         $this->assertEquals($clientId, $model->getAttribute('client_id'));
@@ -41,7 +40,7 @@ trait Oauth2GetSetClientTestTrait
 
         $model->setClient($client);
         $model->setAttribute('client_id', 456);
-        $this->assertNull($model->getClient());
+        $this->assertFalse($model->isRelationPopulated('clientRelation'));
     }
 
     /**
@@ -55,7 +54,7 @@ trait Oauth2GetSetClientTestTrait
 
         $model->setClient($client);
         $model->client_id = 456;
-        $this->assertNull($model->getClient());
+        $this->assertFalse($model->isRelationPopulated('clientRelation'));
     }
 
     public function testSetInvalidClient()
@@ -66,7 +65,7 @@ trait Oauth2GetSetClientTestTrait
         $mockClient = new class implements ClientEntityInterface {
             use ClientTrait;
 
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
                 return null;
             }

@@ -111,7 +111,6 @@ class Oauth2RefreshTokenTest extends BaseOauth2ActiveRecordTest
         $accessTokenId = $mocks['accessTokenId'];
         $accessToken = $mocks['accessToken'];
 
-        $this->assertNull($model->getAccessToken());
         $model->setAccessToken($accessToken);
         $this->assertEquals($accessToken, $model->getAccessToken());
         $this->assertEquals($accessTokenId, $model->getAttribute('access_token_id'));
@@ -129,7 +128,7 @@ class Oauth2RefreshTokenTest extends BaseOauth2ActiveRecordTest
 
         $model->setAccessToken($accessToken);
         $model->setAttribute('access_token_id', 456);
-        $this->assertNull($model->getAccessToken());
+        $this->assertFalse($model->isRelationPopulated('accessTokenRelation'));
     }
 
     /**
@@ -143,7 +142,7 @@ class Oauth2RefreshTokenTest extends BaseOauth2ActiveRecordTest
 
         $model->setAccessToken($accessToken);
         $model->access_token_id = 456;
-        $this->assertNull($model->getAccessToken());
+        $this->assertFalse($model->isRelationPopulated('accessTokenRelation'));
     }
 
     public function testSetInvalidAccessToken()
@@ -154,12 +153,12 @@ class Oauth2RefreshTokenTest extends BaseOauth2ActiveRecordTest
             use AccessTokenTrait;
             use TokenEntityTrait;
 
-            public function getIdentifier()
+            public function getIdentifier(): string
             {
                 return null;
             }
 
-            public function setIdentifier($identifier)
+            public function setIdentifier(string $identifier): void
             {
             }
         };

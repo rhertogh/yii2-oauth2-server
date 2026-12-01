@@ -83,6 +83,11 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
         return Oauth2AccessTokenScopeInterface::class;
     }
 
+    public function __toString(): string
+    {
+        return $this->toString();
+    }
+
     /**
      * @return \Lcobucci\JWT\Token\Plain
      * @see https://github.com/thephpleague/oauth2-server/issues/885
@@ -100,19 +105,14 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
     protected function buildJwt(Builder $builder)
     {
         // Default claims added by `\League\OAuth2\Server\Entities\Traits\AccessTokenTrait::convertToJWT`.
-        $builder
+        return $builder
             ->permittedFor($this->getClient()->getIdentifier())
             ->identifiedBy($this->getIdentifier())
             ->issuedAt(new DateTimeImmutable())
             ->canOnlyBeUsedAfter(new DateTimeImmutable())
             ->expiresAt($this->getExpiryDateTime())
-            ->relatedTo((string) $this->getUserIdentifier())
-            ->withClaim('scopes', $this->getScopes());
-
-        // Additional claims.
-        $builder
+            ->relatedTo($this->getSubjectIdentifier())
+            ->withClaim('scopes', $this->getScopes())
             ->withClaim(static::TOKEN_CLAIM_CLIENT_ID, $this->getClient()->getIdentifier());
-
-        return $builder;
     }
 }

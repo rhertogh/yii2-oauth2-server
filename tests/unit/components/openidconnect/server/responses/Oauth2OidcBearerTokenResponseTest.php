@@ -53,7 +53,7 @@ class Oauth2OidcBearerTokenResponseTest extends DatabaseTestCase
 
                 $mockUser->expects(static::$testCase->once())
                     ->method('getIdentifier')
-                    ->willReturn(123);
+                    ->willReturn('123');
 
                 $mockUser->expects(static::$testCase->once())
                     ->method('getLatestAuthenticatedAt')
@@ -120,7 +120,7 @@ class Oauth2OidcBearerTokenResponseTest extends DatabaseTestCase
 
         $jwtConfiguration = Configuration::forSymmetricSigner(
             new Sha256(),
-            InMemory::empty()
+            InMemory::plainText('test-public-key')
         );
         /** @var UnencryptedToken $idToken */
         $idToken = $jwtConfiguration->parser()->parse($extraParams['id_token']);

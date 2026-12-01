@@ -25,19 +25,20 @@ class Oauth2RefreshTokenGrantTest extends BaseOauth2GrantTest
             public static $scopes;
             public static $userId;
 
-            protected function validateClient(ServerRequestInterface $request)
+            protected function validateClient(ServerRequestInterface $request): \League\OAuth2\Server\Entities\ClientEntityInterface
             {
                 return new Oauth2Client([
                     'id' => 1003000,
-                    //'identifier' => 'test-client-type-auth-code-valid',
+                    'identifier' => 'test-client-type-auth-code-valid',
+                    'grant_types' => Oauth2Module::GRANT_TYPE_REFRESH_TOKEN,
                 ]);
             }
 
-            protected function validateOldRefreshToken(ServerRequestInterface $request, $clientId)
+            protected function validateOldRefreshToken(ServerRequestInterface $request, string $clientId): array
             {
                 return [
-                    'refresh_token_id' => 1004000,
-                    'access_token_id' => 1001000,
+                    'refresh_token_id' => '1004000',
+                    'access_token_id' => '1001000',
                     'client_id' => 1003000,
                     'user_id' => static::$userId,
                     'scopes' => static::$scopes,
