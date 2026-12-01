@@ -69,7 +69,7 @@ class Oauth2OidcUserinfoActionTest extends DatabaseTestCase
         } elseif ($userInfoAlg == 'RS256') {
             $jwtConfiguration = Configuration::forSymmetricSigner(
                 new Sha256(),
-                InMemory::empty()
+                InMemory::plainText('test-public-key')
             );
             /** @var UnencryptedToken $token */
             $token = $jwtConfiguration->parser()->parse($response->data);

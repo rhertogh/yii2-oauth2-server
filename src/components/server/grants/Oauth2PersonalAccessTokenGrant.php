@@ -22,11 +22,6 @@ class Oauth2PersonalAccessTokenGrant extends AbstractGrant implements Oauth2Pers
     use Oauth2GrantTrait;
 
     /**
-     * @var Oauth2UserRepositoryInterface
-     */
-    protected $userRepository;
-
-    /**
      * @param Oauth2AccessTokenRepositoryInterface     $accessTokenRepository
      *
      * @throws \Exception
@@ -39,7 +34,7 @@ class Oauth2PersonalAccessTokenGrant extends AbstractGrant implements Oauth2Pers
         $this->setAccessTokenRepository($accessTokenRepository);
     }
 
-    public function getIdentifier()
+    public function getIdentifier(): string
     {
         return Oauth2Module::GRANT_TYPE_IDENTIFIER_PERSONAL_ACCESS_TOKEN;
     }
@@ -48,7 +43,7 @@ class Oauth2PersonalAccessTokenGrant extends AbstractGrant implements Oauth2Pers
         ServerRequestInterface $request,
         ResponseTypeInterface $responseType,
         DateInterval $accessTokenTTL
-    ) {
+    ): ResponseTypeInterface {
         $client = $this->validateClient($request);
         $user = $this->validateUser($request);
         $scopes = $this->validateScopes($this->getRequestParameter('scope', $request));
@@ -81,7 +76,7 @@ class Oauth2PersonalAccessTokenGrant extends AbstractGrant implements Oauth2Pers
      *
      * @return ClientEntityInterface
      */
-    protected function validateClient(ServerRequestInterface $request)
+    protected function validateClient(ServerRequestInterface $request): ClientEntityInterface
     {
         [$clientId, $clientSecret] = $this->getClientCredentials($request);
 
@@ -100,7 +95,7 @@ class Oauth2PersonalAccessTokenGrant extends AbstractGrant implements Oauth2Pers
      * @throws OAuthServerException
      *
      */
-    protected function validateUser(ServerRequestInterface $request)
+    protected function validateUser(ServerRequestInterface $request): UserEntityInterface
     {
         $userIdentifier = $this->getRequestParameter('user_id', $request);
 

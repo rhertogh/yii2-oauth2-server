@@ -45,7 +45,7 @@ trait Oauth2IdentifierTestTrait
 
         /** @var Oauth2IdentifierInterface $model */
         $model = Yii::createObject($this->getModelInterface());
-        $this->assertNull($model->getIdentifier());
+        $this->assertSame('', $model->getIdentifier());
         $model->setIdentifier($identifier);
         $this->assertEquals($identifier, $model->getIdentifier());
     }

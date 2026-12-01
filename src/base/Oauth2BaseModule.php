@@ -789,7 +789,7 @@ abstract class Oauth2BaseModule extends Module
         $jwtConfiguration = Configuration::forAsymmetricSigner(
             new Sha256(),
             InMemory::plainText($privateKey->getKeyContents(), $privateKey->getPassPhrase() ?? ''),
-            InMemory::empty(),
+            InMemory::plainText($this->getPublicKey()->getKeyContents()),
         );
 
         $builder = $jwtConfiguration->builder()
@@ -803,11 +803,11 @@ abstract class Oauth2BaseModule extends Module
             );
 
         if ($nonce) {
-            $builder->withClaim(Oauth2OidcClaimInterface::OPENID_CONNECT_CLAIM_NONCE, $nonce);
+            $builder = $builder->withClaim(Oauth2OidcClaimInterface::OPENID_CONNECT_CLAIM_NONCE, $nonce);
         }
 
         if ($expiryDateTime) {
-            $builder->expiresAt($expiryDateTime);
+            $builder = $builder->expiresAt($expiryDateTime);
         }
 
         $oidcScopeCollection = $this->getOidcScopeCollection();
@@ -827,7 +827,7 @@ abstract class Oauth2BaseModule extends Module
                 continue;
             }
             $claimValue = $user->getOpenIdConnectClaimValue($claim, $this);
-            $builder->withClaim($claim->getIdentifier(), $claimValue);
+            $builder = $builder->withClaim($claim->getIdentifier(), $claimValue);
         }
 
         return $builder->getToken($jwtConfiguration->signer(), $jwtConfiguration->signingKey());

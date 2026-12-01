@@ -34,7 +34,7 @@ class AuthorizationCodeGrantCest extends BaseGrantCest
 
         $jwtConfiguration = Configuration::forSymmetricSigner(
             new Sha256(),
-            InMemory::empty()
+            InMemory::plainText('test-public-key')
         );
 
         $provider = $this->getProvider([

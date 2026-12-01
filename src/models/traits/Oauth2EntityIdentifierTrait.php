@@ -26,16 +26,16 @@ trait Oauth2EntityIdentifierTrait
     /**
      * @inheritDoc
      */
-    public function getIdentifier()
+    public function getIdentifier(): string
     {
         /** @var ActiveRecordInterface&$this $this */
-        return $this->getAttribute('identifier');
+        return $this->getAttribute('identifier') ?? '';
     }
 
     /**
      * @inheritDoc
      */
-    public function setIdentifier($identifier)
+    public function setIdentifier(string $identifier): void
     {
         /** @var ActiveRecordInterface&$this $this */
         $this->setAttribute('identifier', $identifier);

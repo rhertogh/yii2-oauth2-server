@@ -104,7 +104,7 @@ class Oauth2Client extends base\Oauth2Client implements Oauth2ClientInterface
     /**
      * @inheritdoc
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
@@ -145,7 +145,7 @@ class Oauth2Client extends base\Oauth2Client implements Oauth2ClientInterface
      * @throws EnvironmentVariableNotSetException
      * @throws EnvironmentVariableNotAllowedException
      */
-    public function getRedirectUri()
+    public function getRedirectUri(): string|array
     {
         return $this->getUrisAttribute('redirect_uris');
     }
@@ -447,7 +447,7 @@ class Oauth2Client extends base\Oauth2Client implements Oauth2ClientInterface
     /**
      * @inheritdoc
      */
-    public function isConfidential()
+    public function isConfidential(): bool
     {
         return (int)$this->type !== static::TYPE_PUBLIC;
     }
@@ -806,7 +806,9 @@ class Oauth2Client extends base\Oauth2Client implements Oauth2ClientInterface
     public function setGrantTypes($grantTypes)
     {
         $grantTypeIds = array_flip(Oauth2Module::GRANT_TYPE_MAPPING);
-        for ($i = (int)log(PHP_INT_MAX, 2); $i >= 0; $i--) {
+        // PHP 8.5 warns when casting the rounded log2(PHP_INT_MAX) result
+        // back to int (it can round up to 63 on 64-bit platforms).
+        for ($i = PHP_INT_SIZE * 8 - 2; $i >= 0; $i--) {
             $grantTypeId = (int)pow(2, $i);
             if ($grantTypes & $grantTypeId) {
                 if (!array_key_exists($grantTypeId, $grantTypeIds)) {
@@ -1015,6 +1017,9 @@ class Oauth2Client extends base\Oauth2Client implements Oauth2ClientInterface
                     } else {
                         // New model, using identifier.
                         $scopeIdentifier = $value->getIdentifier();
+                        if ($scopeIdentifier === '') {
+                            $scopeIdentifier = null;
+                        }
                     }
                 } elseif (is_array($value)) {
                     $clientScopeConfig = ArrayHelper::merge(

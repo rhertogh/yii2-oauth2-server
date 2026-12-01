@@ -17,14 +17,14 @@ interface Oauth2IdentifierInterface
      * @return string
      * @since 1.0.0
      */
-    public function getIdentifier();
+    public function getIdentifier(): string;
 
     /**
      * Set the model identifier.
      * @param string $identifier
      * @since 1.0.0
      */
-    public function setIdentifier($identifier);
+    public function setIdentifier(string $identifier): void;
 
     /**
      * Check if there already is an existing model with the same identifier.

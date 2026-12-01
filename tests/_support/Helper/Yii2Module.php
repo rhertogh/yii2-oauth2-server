@@ -7,7 +7,7 @@ use Codeception\TestInterface;
 
 class Yii2Module extends Yii2
 {
-    public function _before(TestInterface $test)
+    public function _before(TestInterface $test): void
     {
         parent::_before($test);
 
@@ -19,7 +19,7 @@ class Yii2Module extends Yii2
      *
      * Overwritten in order to ignore default `Codeception\Lib\Connector\Yii2\FixturesStore`.
      */
-    public function haveFixtures($fixtures)
+    public function haveFixtures($fixtures): void
     {
         if (empty($fixtures)) {
             return;

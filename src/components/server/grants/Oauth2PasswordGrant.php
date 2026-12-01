@@ -3,6 +3,7 @@
 namespace rhertogh\Yii2Oauth2Server\components\server\grants;
 
 use League\OAuth2\Server\Entities\ClientEntityInterface;
+use League\OAuth2\Server\Entities\UserEntityInterface;
 use League\OAuth2\Server\Grant\PasswordGrant;
 use Psr\Http\Message\ServerRequestInterface;
 use rhertogh\Yii2Oauth2Server\components\server\grants\traits\Oauth2GrantTrait;
@@ -20,7 +21,7 @@ class Oauth2PasswordGrant extends PasswordGrant implements Oauth2PasswordGrantIn
     /**
      * @inheritDoc
      */
-    protected function validateUser(ServerRequestInterface $request, ClientEntityInterface $client)
+    protected function validateUser(ServerRequestInterface $request, ClientEntityInterface $client): UserEntityInterface
     {
         if (!($client instanceof Oauth2ClientInterface)) {
             throw new InvalidConfigException(get_class($client) . ' must implement ' . Oauth2ClientInterface::class);

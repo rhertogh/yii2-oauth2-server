@@ -38,11 +38,11 @@ trait Oauth2UserIdentityTrait
 
     /**
      * Wrapper for Oauth2 server to expose getId() as getIdentifier()
-     * @return int|string|null
+     * @return string
      * @since 1.0.0
      */
-    public function getIdentifier()
+    public function getIdentifier(): string
     {
-        return $this->getId();
+        return (string) $this->getId();
     }
 }

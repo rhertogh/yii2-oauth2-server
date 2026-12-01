@@ -60,10 +60,30 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
     /**
      * @inheritDoc
      */
-    public function setClient(ClientEntityInterface $client)
+    public function setClient(ClientEntityInterface $client): void
     {
         $this->clientSetter($client);
         $this->type = Oauth2AccessToken::TYPE_BEARER; // Fixed for now.
+    }
+
+    /**
+     * Explicitly overrides the generated ActiveRecord relation getter so the
+     * OAuth entity getter remains authoritative across supported PHP versions.
+     */
+    public function getClient(): ClientEntityInterface
+    {
+        return $this->clientRelation;
+    }
+
+    /**
+     * Explicitly overrides the generated ActiveRecord relation getter for the
+     * OAuth entity's scope collection across supported PHP versions.
+     *
+     * @return Oauth2ScopeInterface[]
+     */
+    public function getScopes(): array
+    {
+        return $this->scopesRelation;
     }
 
     /**
@@ -83,6 +103,11 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
         return Oauth2AccessTokenScopeInterface::class;
     }
 
+    public function __toString(): string
+    {
+        return $this->toString();
+    }
+
     /**
      * @return \Lcobucci\JWT\Token\Plain
      * @see https://github.com/thephpleague/oauth2-server/issues/885
@@ -100,19 +125,14 @@ class Oauth2AccessToken extends base\Oauth2AccessToken implements Oauth2AccessTo
     protected function buildJwt(Builder $builder)
     {
         // Default claims added by `\League\OAuth2\Server\Entities\Traits\AccessTokenTrait::convertToJWT`.
-        $builder
+        return $builder
             ->permittedFor($this->getClient()->getIdentifier())
             ->identifiedBy($this->getIdentifier())
             ->issuedAt(new DateTimeImmutable())
             ->canOnlyBeUsedAfter(new DateTimeImmutable())
             ->expiresAt($this->getExpiryDateTime())
-            ->relatedTo((string) $this->getUserIdentifier())
-            ->withClaim('scopes', $this->getScopes());
-
-        // Additional claims.
-        $builder
+            ->relatedTo($this->getSubjectIdentifier())
+            ->withClaim('scopes', $this->getScopes())
             ->withClaim(static::TOKEN_CLAIM_CLIENT_ID, $this->getClient()->getIdentifier());
-
-        return $builder;
     }
 }

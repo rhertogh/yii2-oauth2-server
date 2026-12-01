@@ -44,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        php: ['7.4', '8.0', '8.1']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
         db: ['SQLite', 'MySQL', 'PostgreSQL']
     steps:
       - name: Checkout
@@ -80,14 +80,17 @@ jobs:
             ${{ runner.os }}-composer-
 
       - name: Install dependencies
-        run: composer update $DEFAULT_COMPOSER_FLAGS
+        # composer.json pins dependency resolution to PHP 8.2, the package's minimum, so this lock
+        # works across the matrix. Yii2's HTML Purifier caps declared PHP support at 8.4; ignore
+        # only upper bounds and verify newer PHP versions by running the full suite.
+        run: composer install $DEFAULT_COMPOSER_FLAGS --ignore-platform-req=php+
 
       - name: Set private and public key permissions
         id: set-private-and-public-key-permissions
         run: chmod 660 tests/_config/keys/private.key tests/_config/keys/public.key
 
       - name: Codeception tests
-        run: php vendor/bin/codecept run --steps --colors --coverage-xml
+        run: php -d register_argc_argv=On -d output_buffering=10485760 vendor/bin/codecept run --steps --colors --coverage-xml
         env:
           # WARNING!
           # These variables are provided for testing use only. NEVER use them for other purposes!

@@ -19,7 +19,7 @@ use Yii2Oauth2ServerTests\unit\DatabaseTestCase;
 class Oauth2RevokeActionTest extends DatabaseTestCase
 {
     /**
-     * @dataProvider revokeProvider()
+     * @dataProvider revokeProvider
      */
     public function testRevoke(
         $token,

@@ -437,7 +437,10 @@ class Oauth2AuthorizeActionTest extends DatabaseTestCase
 
         $this->assertInstanceOf(Response::class, $response);
         $this->assertEquals(HttpCode::FOUND, $response->statusCode);
-        $this->assertEquals('http://localhost/redirect_uri/?error=invalid_scope', $response->headers->get('location'));
+        $this->assertEquals(
+            'http://localhost/redirect_uri/?state=12345&error=invalid_scope',
+            $response->headers->get('location')
+        );
     }
 
     public function testRunOAuthServerException()

@@ -16,12 +16,12 @@ interface Oauth2ServerExceptionInterface
      * @param \Throwable   $previous       Previous exception
      */
     public function __construct(
-        $message,
-        $code,
-        $errorType,
-        $httpStatusCode = 400,
-        $hint = null,
-        $redirectUri = null,
-        \Throwable $previous = null
+        string $message,
+        int $code,
+        string $errorType,
+        int $httpStatusCode = 400,
+        ?string $hint = null,
+        ?string $redirectUri = null,
+        ?\Throwable $previous = null
     );
 }

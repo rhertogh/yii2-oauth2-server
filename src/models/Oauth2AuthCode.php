@@ -48,6 +48,26 @@ class Oauth2AuthCode extends base\Oauth2AuthCode implements Oauth2AuthCodeInterf
     /////////////////////////
 
     /**
+     * Explicitly overrides the generated ActiveRecord relation getter so the
+     * OAuth entity getter remains authoritative across supported PHP versions.
+     */
+    public function getClient(): \League\OAuth2\Server\Entities\ClientEntityInterface
+    {
+        return $this->clientRelation;
+    }
+
+    /**
+     * Explicitly overrides the generated ActiveRecord relation getter for the
+     * OAuth entity's scope collection across supported PHP versions.
+     *
+     * @return \rhertogh\Yii2Oauth2Server\interfaces\models\Oauth2ScopeInterface[]
+     */
+    public function getScopes(): array
+    {
+        return $this->scopesRelation;
+    }
+
+    /**
      * @inheritDoc
      */
     public function __set($name, $value)
@@ -59,7 +79,7 @@ class Oauth2AuthCode extends base\Oauth2AuthCode implements Oauth2AuthCodeInterf
     /**
      * @inheritDoc
      */
-    public function getRedirectUri()
+    public function getRedirectUri(): ?string
     {
         return $this->redirect_uri;
     }
@@ -67,7 +87,7 @@ class Oauth2AuthCode extends base\Oauth2AuthCode implements Oauth2AuthCodeInterf
     /**
      * @inheritDoc
      */
-    public function setRedirectUri($uri)
+    public function setRedirectUri(string $uri): void
     {
         $this->redirect_uri = $uri;
     }
