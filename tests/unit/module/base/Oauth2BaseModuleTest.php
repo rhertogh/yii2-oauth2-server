@@ -128,7 +128,7 @@ class Oauth2BaseModuleTest extends DatabaseTestCase
     }
 
     /**
-     * @dataProvider setGetRepositoryProvider()
+     * @dataProvider setGetRepositoryProvider
      */
     public function testSetGetRepository($repositoryName, $repository)
     {

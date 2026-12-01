@@ -80,7 +80,9 @@ jobs:
             ${{ runner.os }}-composer-
 
       - name: Install dependencies
-        run: composer update $DEFAULT_COMPOSER_FLAGS
+        # Use the tested lock file. Yii2's HTML Purifier dev dependency caps declared PHP support
+        # at 8.4; ignore only dependency upper bounds and verify newer PHP with the full suite.
+        run: composer install $DEFAULT_COMPOSER_FLAGS --ignore-platform-req=php+
 
       - name: Set private and public key permissions
         id: set-private-and-public-key-permissions
