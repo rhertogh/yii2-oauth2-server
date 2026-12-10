@@ -109,8 +109,9 @@ interface Oauth2OidcScopeInterface extends Configurable
 
     /**
      * Set the claims for this scope.
-     * @param Oauth2OidcClaimInterface[] $claims
+     * @param Oauth2OidcClaimInterface[]|array[]|string[] $claims See `addClaims()` for behavior per type.
      * @return $this
+     * @see addClaims()
      * @since 1.0.0
      */
     public function setClaims($claims);
