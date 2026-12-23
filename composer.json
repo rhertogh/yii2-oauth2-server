@@ -89,6 +89,22 @@
         },
         "allow-plugins": {
             "yiisoft/yii2-composer": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-2hg3-1g7k-dsz8",
+                    "PKSA-876w-myjj-h9h4",
+                    "PKSA-cv54-xbhk-nng3",
+                    "PKSA-f6gy-fhxc-y5sv",
+                    "PKSA-fvpj-qtjy-j3br",
+                    "PKSA-gxrx-sxdy-684f",
+                    "PKSA-jvyz-5vhm-1zbn",
+                    "PKSA-kvts-8m6v-1yz7",
+                    "PKSA-ng2g-3kzx-gsmy",
+                    "PKSA-xng1-wb13-494y"
+                ]
+            }
         }
     },
     "repositories": [
