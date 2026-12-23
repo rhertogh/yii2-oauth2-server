@@ -28,6 +28,7 @@
         "yiisoft/yii2": "dev-master",
         "yiisoft/yii2-coding-standards": "~2.0",
         "yiisoft/yii2-apidoc": "~3.0.6",
+        "behat/gherkin": "^4.4 <4.13",
         "codeception/codeception": "~4.1.22",
         "codeception/module-yii2": "~1.1.3",
         "codeception/module-asserts": "~1.3.1",
