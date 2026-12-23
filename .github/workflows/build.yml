@@ -12,6 +12,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  phpstan:
+    name: PHPStan on PHP 7.4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: curl, dom, intl, mbstring, pdo, pdo_mysql, pdo_pgsql, pdo_sqlite
+          ini-values: date.timezone='UTC'
+          coverage: xdebug
+
+      - name: Get Composer Cache Directory
+        id: composer-cache
+        run: |
+          echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer update $DEFAULT_COMPOSER_FLAGS
+        env:
+          # `npm-asset/bootstrap` is only distributed as a tar archive, which Composer refuses to extract on PHP < 8.0.
+          COMPOSER_ALLOW_UNSAFE_PHAR_METADATA: 1
+
+      - name: PHPStan
+        run: composer phpstan -- --no-progress
+
   codeception:
     name: PHP ${{ matrix.php }} on ${{ matrix.os }} with ${{ matrix.db }}
     runs-on: ${{ matrix.os }}
