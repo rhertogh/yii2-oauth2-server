@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "43166dda5e0418aabbd533471e0af5f8",
+    "content-hash": "bc9b266fe99accdad08617e41948ba01",
     "packages": [
         {
             "name": "bower-asset/inputmask",
@@ -829,12 +829,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-framework.git",
-                "reference": "e2df593a469d0719f59813c33539ecc200464b85"
+                "reference": "7fe538d249e35d8722bf34eaeb4e78f1ad22f2d9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/e2df593a469d0719f59813c33539ecc200464b85",
-                "reference": "e2df593a469d0719f59813c33539ecc200464b85",
+                "url": "https://api.github.com/repos/yiisoft/yii2-framework/zipball/7fe538d249e35d8722bf34eaeb4e78f1ad22f2d9",
+                "reference": "7fe538d249e35d8722bf34eaeb4e78f1ad22f2d9",
                 "shasum": ""
             },
             "require": {
@@ -847,7 +847,7 @@
                 "ext-mbstring": "*",
                 "ezyang/htmlpurifier": "^4.17",
                 "lib-pcre": "*",
-                "php": ">=7.3.0",
+                "php": ">=7.4.0",
                 "yiisoft/yii2-composer": "~2.0.4"
             },
             "default-branch": true,
@@ -943,7 +943,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2024-11-04T23:58:05+00:00"
+            "time": "2026-12-26T14:43:19+00:00",
+            "published-time": "2026-12-26T14:51:41+00:00"
         },
         {
             "name": "yiisoft/yii2-composer",
@@ -3245,35 +3246,37 @@
         },
         {
             "name": "mspirkov/yii2-phpstan",
-            "version": "0.21.1",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mspirkov/yii2-phpstan.git",
-                "reference": "12a929c6e362cf9d2a03f88983379f5b5a853c39"
+                "reference": "4528142cbc5e52399e22790d842746f0893bce08"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/12a929c6e362cf9d2a03f88983379f5b5a853c39",
-                "reference": "12a929c6e362cf9d2a03f88983379f5b5a853c39",
+                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/4528142cbc5e52399e22790d842746f0893bce08",
+                "reference": "4528142cbc5e52399e22790d842746f0893bce08",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4",
-                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan": "^2.4",
                 "yiisoft/yii2": "^2.0.53"
             },
             "replace": {
                 "mspirkov/yii2-phpstan-rules": "self.version"
             },
             "require-dev": {
-                "ergebnis/phpstan-rules": "^2.19",
+                "ergebnis/phpstan-rules": "^2.20",
                 "friendsofphp/php-cs-fixer": "^3.95",
                 "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
-                "mspirkov/yii2-db": "^0.3",
+                "mspirkov/yii2-db": "^1.0",
+                "nikic/php-parser": "^5.10",
                 "phpstan/phpstan-phpunit": "^2.1",
                 "phpstan/phpstan-strict-rules": "^2.1",
                 "phpunit/phpunit": "^9.6",
                 "rector/rector": "^2.9",
+                "shipmonk/composer-dependency-analyser": "^1.8",
                 "shipmonk/phpstan-rules": "^4.2",
                 "spaze/phpstan-disallowed-calls": "^4.15",
                 "yiisoft/yii2-mongodb": "^3.0",
@@ -3301,11 +3304,11 @@
             ],
             "authors": [
                 {
-                    "name": "Maksim Sprikov",
+                    "name": "Maksim Spirkov",
                     "email": "spirkov.2001@mail.ru"
                 }
             ],
-            "description": "PHPStan rules and type extensions for projects using the Yii2 framework",
+            "description": "PHPStan extension for Yii2: type inference for Yii::$app, DI container, behaviors, ActiveQuery and ArrayHelper, plus validation and code quality rules",
             "keywords": [
                 "PHPStan",
                 "code analyse",
@@ -3316,9 +3319,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mspirkov/yii2-phpstan/issues",
-                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.21.1"
+                "source": "https://github.com/mspirkov/yii2-phpstan/tree/1.1.0"
             },
-            "time": "2026-12-06T07:54:01+00:00"
+            "time": "2026-12-29T07:26:27+00:00",
+            "published-time": "2026-12-29T08:05:24+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -4065,11 +4069,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.3.1",
+            "version": "2.4.0",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/6155239b488e95d26d1ebd95c6b4bb294d7f09db",
-                "reference": "6155239b488e95d26d1ebd95c6b4bb294d7f09db",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ea68c21b4f16a6969196a8c663dcf58e7bae5504",
+                "reference": "ea68c21b4f16a6969196a8c663dcf58e7bae5504",
                 "shasum": ""
             },
             "require": {
@@ -4125,7 +4129,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T21:09:11+00:00"
+            "time": "2026-12-04T09:27:29+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -9846,5 +9850,5 @@
         "ext-json": "*",
         "ext-xdebug": "*"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
